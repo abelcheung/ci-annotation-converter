@@ -164,14 +164,14 @@ class PyreflyAdapter(InputAdapter):
         "concise_description": str,
         "severity": s.Or(
             s.Schema("info"),
-            s.Schema("warning"),
+            s.Schema("warn"),
             s.Schema("error"),
         ),
     })
 
     severity_map = {
         "info": Severity.INFO,
-        "warning": Severity.WARN,
+        "warn": Severity.WARN,
         "error": Severity.ERROR,
     }
 
@@ -188,7 +188,7 @@ class PyreflyAdapter(InputAdapter):
             name: str
             description: str
             concise_description: str
-            severity: Literal["info", "warning", "error"]
+            severity: Literal["info", "warn", "error"]
 
         try:
             report = json.load(infile)
